@@ -59,8 +59,13 @@ export function chartOption(data: ChartData, zoom: ZoomRange): ChartOption {
     xAxis: { type: 'time', axisLabel: { hideOverlap: true } },
     yAxis: { type: 'value', scale: true, splitLine: { lineStyle: { color: GRID_COLOUR } } },
     dataZoom: [
-      // Plain scrolling must still scroll the page, so zooming needs Ctrl.
-      { type: 'inside', zoomOnMouseWheel: 'ctrl', minSpan, ...zoom },
+      {
+        type: 'inside',
+        zoomOnMouseWheel: 'ctrl',
+        preventDefaultMouseMove: false,
+        minSpan,
+        ...zoom,
+      },
       { type: 'slider', height: 24, bottom: 12, showDataShadow: false, minSpan, ...zoom },
     ],
     dataset: {

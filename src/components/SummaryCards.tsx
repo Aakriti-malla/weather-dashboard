@@ -42,7 +42,7 @@ function SummaryCard({ metric, summary }: { metric: Metric; summary: Summary | n
             <dd>{formatValue(summary.min, metric.unit)}</dd>
           </div>
           <div>
-            <dt>Average</dt>
+            <dt>{metric.aggregation === 'sum' ? 'Average per hour' : 'Average'}</dt>
             <dd>{formatValue(summary.average, metric.unit)}</dd>
           </div>
           <div>

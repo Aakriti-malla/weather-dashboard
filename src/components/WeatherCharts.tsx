@@ -27,8 +27,7 @@ export default function WeatherCharts({ data, resolution, visibleMetrics }: Prop
   return (
     <div>
       <p className={styles.hint}>
-        Drag a chart to pan. Hold Ctrl and scroll, or use the slider, to zoom. All charts move
-        together.
+        To zoom: pinch, hold Ctrl and scroll, or use the slider. To pan: drag sideways.
       </p>
       {METRICS.filter(({ key }) => visibleMetrics.includes(key)).map((metric) =>
         hasReadings(data[metric.key]) ? (
