@@ -1,0 +1,40 @@
+.search {
+  position: relative;
+  display: grid;
+  gap: 0.25rem;
+  align-content: start;
+  flex: 1 1 18rem;
+  max-width: 28rem;
+}
+
+.search label {
+  font-weight: 600;
+}
+
+.panel {
+  position: absolute;
+  top: calc(100% + 4px);
+  z-index: 1;
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  box-shadow: 0 6px 18px rgb(0 0 0 / 12%);
+}
+
+.panel ul {
+  margin: 0;
+  padding: 0.25rem;
+  list-style: none;
+}
+
+.panel li {
+  padding: 0.5rem 0.75rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.panel li:hover,
+.panel li[aria-selected='true'] {
+  background: #e7f0f8;
+}

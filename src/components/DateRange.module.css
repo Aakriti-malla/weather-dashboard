@@ -1,0 +1,24 @@
+.fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.25rem;
+  font-weight: 600;
+}
+
+.field input {
+  font-weight: 400;
+}
+
+.field input[aria-invalid='true'] {
+  border-color: var(--error);
+}
+
+.error {
+  margin: 0.25rem 0 0;
+  color: var(--error);
+}
