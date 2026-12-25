@@ -4,6 +4,10 @@ A dashboard for exploring historical hourly weather from the [Open-Meteo Histori
 
 Built with React, TypeScript, Vite and Apache ECharts.
 
+## Live Demo
+
+https://weather-history-dashboard.vercel.app/
+
 ## Install and run
 
 You need Node.js 22.12 or newer, 24 LTS recommended, and an internet connection. There is no API key.
