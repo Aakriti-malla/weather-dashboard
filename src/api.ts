@@ -1,10 +1,10 @@
 import { METRICS } from './metrics';
-import type { WeatherData, Location, WeatherQuery } from './types';
+import type { Location, WeatherData, WeatherQuery, WeatherResponse } from './types';
 
 const ARCHIVE_URL = 'https://archive-api.open-meteo.com/v1/archive';
 const GEOCODING_URL = 'https://geocoding-api.open-meteo.com/v1/search';
 
-export const weatherCache = new Map<string, WeatherData>();
+export const weatherCache = new Map<string, WeatherResponse>();
 export const locationCache = new Map<string, Location[]>();
 
 // The URL depends only on location and date range, so it also serves as the cache key.
@@ -20,14 +20,16 @@ export function weatherUrl({ location, startDate, endDate }: WeatherQuery): stri
   return `${ARCHIVE_URL}?${params}`;
 }
 
-export function parseWeather(body: unknown): WeatherData {
-  const hourly = (body as { hourly?: WeatherData } | null)?.hourly;
+export function parseWeather(body: unknown): WeatherResponse {
+  const response = body as { hourly?: WeatherData; utc_offset_seconds?: number } | null;
+  const hourly = response?.hourly;
+  const utcOffsetSeconds = response?.utc_offset_seconds;
   const isComplete =
     Array.isArray(hourly?.time) && METRICS.every(({ key }) => Array.isArray(hourly[key]));
-  if (!hourly || !isComplete) {
+  if (!hourly || !isComplete || utcOffsetSeconds === undefined) {
     throw new Error('Open-Meteo returned an unexpected response.');
   }
-  return hourly;
+  return { hourly, utcOffsetSeconds };
 }
 
 export function locationSearchUrl(name: string): string {

@@ -24,10 +24,6 @@ export default function WeatherCharts({ data, resolution, visibleMetrics }: Prop
   // Showing or hiding a metric must not parse every time again or redraw the other charts.
   const timestamps = useMemo(() => data.time.map(toTimestamp), [data.time]);
 
-  if (visibleMetrics.length === 0) {
-    return <StatusMessage kind="empty" message="Select at least one metric to see a chart." />;
-  }
-
   return (
     <div>
       <p className={styles.hint}>

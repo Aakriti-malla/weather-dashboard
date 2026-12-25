@@ -1,0 +1,27 @@
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.pagination button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.jump {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.jump input {
+  width: 5.5rem;
+}
+
+.count {
+  margin-left: auto;
+  color: var(--muted);
+}

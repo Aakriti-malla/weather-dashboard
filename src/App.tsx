@@ -65,9 +65,10 @@ export default function App() {
           <StatusMessage kind="error" message={state.message} onRetry={retry} />
         )}
         {state.status === 'success' &&
-          (METRICS.some(({ key }) => hasReadings(state.data[key])) ? (
+          (METRICS.some(({ key }) => hasReadings(state.data.hourly[key])) ? (
             <WeatherResults
-              data={state.data}
+              hourly={state.data.hourly}
+              utcOffsetSeconds={state.data.utcOffsetSeconds}
               resolution={resolution}
               visibleMetrics={visibleMetrics}
             />

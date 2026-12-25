@@ -29,3 +29,8 @@ export interface WeatherQuery {
 // Parallel arrays, as the API returns them: index i is the same hour, day or week in each one.
 // Times carry no offset: "2025-01-01T00:00" for hours, "2025-01-01" for days and weeks.
 export type WeatherData = { time: string[] } & Record<MetricKey, (number | null)[]>;
+
+export interface WeatherResponse {
+  hourly: WeatherData;
+  utcOffsetSeconds: number;
+}
