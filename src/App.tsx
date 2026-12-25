@@ -1,11 +1,14 @@
 import { useState } from 'react';
 import { parseWeather, weatherCache, weatherUrl } from './api';
+import { ChartControls } from './components/ChartControls';
 import { DateRange } from './components/DateRange';
 import { LocationSearch } from './components/LocationSearch';
 import { StatusMessage } from './components/StatusMessage';
+import { WeatherResults } from './components/WeatherResults';
 import { useFetch } from './hooks/useFetch';
 import { METRICS } from './metrics';
-import type { HourlyData, WeatherQuery } from './types';
+import type { MetricKey, Resolution, WeatherQuery } from './types';
+import { hasReadings } from './utils/aggregate';
 import { latestAvailableDate, validateDateRange } from './utils/dates';
 import styles from './App.module.css';
 
@@ -15,12 +18,10 @@ const DEFAULT_QUERY: WeatherQuery = {
   endDate: '2025-12-31',
 };
 
-function hasReadings(data: HourlyData): boolean {
-  return METRICS.some(({ key }) => data[key].some((value) => value !== null));
-}
-
 export default function App() {
   const [query, setQuery] = useState(DEFAULT_QUERY);
+  const [resolution, setResolution] = useState<Resolution>('daily');
+  const [visibleMetrics, setVisibleMetrics] = useState<MetricKey[]>(METRICS.map(({ key }) => key));
   const latestDate = latestAvailableDate();
   const dateError = validateDateRange(query.startDate, query.endDate, latestDate);
   const { state, retry } = useFetch(
@@ -45,6 +46,12 @@ export default function App() {
           error={dateError}
           onChange={(dates) => setQuery({ ...query, ...dates })}
         />
+        <ChartControls
+          resolution={resolution}
+          visibleMetrics={visibleMetrics}
+          onResolutionChange={setResolution}
+          onMetricsChange={setVisibleMetrics}
+        />
       </section>
 
       <section className={styles.content} aria-label="Weather data">
@@ -58,8 +65,12 @@ export default function App() {
           <StatusMessage kind="error" message={state.message} onRetry={retry} />
         )}
         {state.status === 'success' &&
-          (hasReadings(state.data) ? (
-            <p>{state.data.time.length.toLocaleString()} hours loaded</p>
+          (METRICS.some(({ key }) => hasReadings(state.data[key])) ? (
+            <WeatherResults
+              data={state.data}
+              resolution={resolution}
+              visibleMetrics={visibleMetrics}
+            />
           ) : (
             <StatusMessage kind="empty" message="No readings for this location and date range." />
           ))}

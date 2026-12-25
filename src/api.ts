@@ -1,10 +1,10 @@
 import { METRICS } from './metrics';
-import type { HourlyData, Location, WeatherQuery } from './types';
+import type { WeatherData, Location, WeatherQuery } from './types';
 
 const ARCHIVE_URL = 'https://archive-api.open-meteo.com/v1/archive';
 const GEOCODING_URL = 'https://geocoding-api.open-meteo.com/v1/search';
 
-export const weatherCache = new Map<string, HourlyData>();
+export const weatherCache = new Map<string, WeatherData>();
 export const locationCache = new Map<string, Location[]>();
 
 // The URL depends only on location and date range, so it also serves as the cache key.
@@ -20,8 +20,8 @@ export function weatherUrl({ location, startDate, endDate }: WeatherQuery): stri
   return `${ARCHIVE_URL}?${params}`;
 }
 
-export function parseWeather(body: unknown): HourlyData {
-  const hourly = (body as { hourly?: HourlyData } | null)?.hourly;
+export function parseWeather(body: unknown): WeatherData {
+  const hourly = (body as { hourly?: WeatherData } | null)?.hourly;
   const isComplete =
     Array.isArray(hourly?.time) && METRICS.every(({ key }) => Array.isArray(hourly[key]));
   if (!hourly || !isComplete) {
